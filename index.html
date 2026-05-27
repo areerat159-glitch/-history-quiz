@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+
+  function submitQuiz() {
+
+    const fullname = document.getElementById('fullname').value;
+    const classroom = document.getElementById('classroom').value;
+    const number = document.getElementById('number').value;
+
+    if (!fullname || !classroom || !number) {
+      alert('กรุณากรอกข้อมูลนักเรียนให้ครบถ้วน');
+      return;
+    }
+
+    let score = 0;
+    let reviewHTML = '';
+
+    questions.forEach((q, index) => {
+
+      const selected = document.querySelector(`input[name="question${index}"]:checked`);
+
+      let userAnswer = 'ไม่ได้ตอบ';
+      let isCorrect = false;
+
+      if (selected) {
+        userAnswer = q.options[selected.value];
+        isCorrect = Number(selected.value) === q.answer;
+
+        if (isCorrect) {
+          score++;
+        }
+      }
+
+      reviewHTML += `
+        <div class="review-item ${isCorrect ? 'correct' : 'incorrect'}">
+          <strong>ข้อที่ ${index + 1}</strong><br><br>
+          คำตอบของคุณ : ${userAnswer}<br>
+          เฉลย : ${q.options[q.answer]}
+        </div>
+      `;
+    });
+
+    let level = '';
+
+    if (score >= 13) {
+      level = 'ดีมาก';
+    } else if (score >= 10) {
+      level = 'ดี';
+    } else if (score >= 7) {
+      level = 'พอใช้';
+    } else {
+      level = 'ควรปรับปรุง';
+    }
+
+    document.getElementById('showName').innerText = `${fullname} | ${classroom} เลขที่ ${number}`;
+    document.getElementById('scoreText').innerText = `${score} / ${questions.length}`;
+    document.getElementById('levelText').innerText = level;
+    document.getElementById('review').innerHTML = reviewHTML;
+
+    document.getElementById('dashboard').style.display = 'block';
+
+    window.scrollTo({
+      top: document.body.scrollHeight,
+      behavior: 'smooth'
+    });
+  }
+</script>
+
+</body>
+</html>
